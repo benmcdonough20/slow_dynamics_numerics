@@ -19,7 +19,7 @@ samples = 50
 
 #generate disorder and then find the minimum resonance at each scale
 for i in 1:samples
-    dat = [minimum(abs.(res([randn() for n in 0:m]))) for m in ProgressBar(1:15)]
+    dat = [minimum(abs.(res([2*rand()-1 for n in 0:m]))) for m in ProgressBar(1:15)]
     push!(dats, dat)
 end
 
@@ -52,12 +52,13 @@ plot!(
 )
 
 xticks!(1:15)
+yticks!(10.0 .^ (-6:-1))
 
-savefig("figures/gaussian_disorder_nonresonance.png")
+savefig("figures/uniform_disorder_nonresonance.svg")
 
 dats_reshape = [[dats[i][r] for i in 1:samples] for r in 1:15]
 
-nores(r) = .25*exp(-(r-1)) #test an exponential non-resonance condition
+nores(r) = .1*exp(-(r-1)) #test an exponential non-resonance condition
 
 #compute the non-resonance probability
 cts = [sum(dats_reshape[r] .>= nores(r)) for r in 1:15]/samples
@@ -83,4 +84,4 @@ ylims!(0, 1)
 xlabel!(L"V_\ast")
 ylabel!(L"1-p_{\text{viol}}")
 xticks!(1:15)
-savefig("figures/gaussian_disorder_nonresonance_probability.svg")
+savefig("figures/uniform_disorder_nonresonance_probability.svg")
